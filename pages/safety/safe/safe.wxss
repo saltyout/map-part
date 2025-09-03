@@ -102,3 +102,54 @@ page {
   height: 400rpx;
   z-index: -1;
 }
+
+/* 警告弹窗样式 */
+.warning-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.warning-content {
+  width: 80%;
+  max-width: 300px;
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.warning-icon {
+  margin-bottom: 15px;
+}
+
+.warning-text {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.close-btn {
+  background-color: #FF3B30;
+  color: white;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-size: 16px;
+  width: 120px;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

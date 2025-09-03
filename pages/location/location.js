@@ -37,13 +37,17 @@ Page({
     // 安全状态相关
     isInSafeArea: true, // 是否在安全区域内
     statusText: '安全区域内', // 状态文字
-    statusColor: '#34C759' // 状态颜色（默认绿色）
+    statusColor: '#34C759', // 状态颜色（默认绿色）
+    // 新增：警告弹窗相关
+    showWarning: false,
+    warningTimer: null
   },
-// 在location.js中新增
-onShow() {
-  // 页面每次显示时，重新加载安全区域数据
-  this.loadSafeAreas();
-},
+  
+  onShow() {
+    // 页面每次显示时，重新加载安全区域数据
+    this.loadSafeAreas();
+  },
+  
   onLoad() {
     this.setData({ isLoading: true });
     // 加载安全区域数据并绘制圆形
@@ -52,7 +56,6 @@ onShow() {
     this.getUserLocation();
   },
   
-
   // 从本地存储加载安全区域并生成圆形
   loadSafeAreas() {
     const addressList = wx.getStorageSync('addressList') || [];
@@ -160,7 +163,7 @@ onShow() {
 
   // 检查pin.png（id=1的标记）是否在安全区域内
   checkPinInSafeArea() {
-    const { circles, markers } = this.data;
+    const { circles, markers, isInSafeArea, warningTimer } = this.data;
     // 获取pin.png的位置
     const pinMarker = markers.find(m => m.id === 1);
     
@@ -192,6 +195,28 @@ onShow() {
       }
     }
     
+    // 判断是否需要显示警告弹窗（从安全区域内变为安全区域外时）
+    const shouldShowWarning = !isInArea && isInSafeArea;
+    
+    // 清除之前的定时器
+    if (warningTimer) {
+      clearTimeout(warningTimer);
+    }
+    
+    // 显示警告弹窗并设置15秒后关闭
+    if (shouldShowWarning) {
+      this.setData({ showWarning: true });
+      
+      const timer = setTimeout(() => {
+        this.setData({ showWarning: false, warningTimer: null });
+      }, 15000); // 15秒后自动关闭
+      
+      this.setData({ warningTimer: timer });
+    } else if (isInArea) {
+      // 如果回到安全区域，关闭弹窗
+      this.setData({ showWarning: false });
+    }
+    
     // 更新状态
     this.setData({
       isInSafeArea: isInArea,
@@ -212,6 +237,15 @@ onShow() {
       Math.cos(radLat1) * Math.cos(radLat2) * Math.pow(Math.sin(b / 2), 2)
     ));
     return s * R;
+  },
+
+  // 关闭警告弹窗
+  closeWarning() {
+    const { warningTimer } = this.data;
+    if (warningTimer) {
+      clearTimeout(warningTimer);
+    }
+    this.setData({ showWarning: false, warningTimer: null });
   },
 
   // 刷新定位

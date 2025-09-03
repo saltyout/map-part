@@ -43,6 +43,40 @@
     </view>
   </map>
 
+<!-- 警告弹窗 -->
+<view class="warning-modal" wx:if="{{showWarning}}">
+  <view class="warning-overlay"></view>
+  <view class="warning-container">
+    <!-- 顶部警告条 -->
+    <view class="warning-header">
+      <icon class="header-icon" type="warn" size="24" color="#fff"></icon>
+      <text class="header-text">安全警报</text>
+    </view>
+    
+    <!-- 内容区域 -->
+    <view class="warning-body">
+      <view class="warning-icon">
+        <view class="icon-background">
+          <icon type="warn" size="48" color="#FF3B30"></icon>
+        </view>
+      </view>
+      <view class="warning-message">
+        警告！患者已离开安全区域！
+      </view>
+      <view class="warning-detail">
+        请及时确认患者位置并采取相应措施
+      </view>
+    </view>
+    
+    <!-- 底部按钮 -->
+    <view class="warning-footer">
+      <button class="close-button" bindtap="closeWarning">
+        确认
+      </button>
+    </view>
+  </view>
+</view>
+
   <!-- 底部功能按钮 -->
   <view class="buttons">
     <button class="func-btn return-btn" bindtap="returnToSafe">
