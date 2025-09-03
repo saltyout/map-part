@@ -1,0 +1,104 @@
+/* 页面整体背景 */
+page {
+  background-color: #f5e9d7;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  background-color: #d9b98f;
+  padding: 0 32rpx;
+  justify-content: space-between;
+}
+.back-btn {
+  width: 40rpx;
+  height: 40rpx;
+}
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+.menu-btns {
+  display: flex;
+  gap: 32rpx;
+}
+.more-btn, .setting-btn {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 安全区域卡片列表 */
+.safe-list {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.safe-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.region {
+  font-size: 28rpx;
+  color: #666;
+}
+.area-tag {
+  font-size: 28rpx;
+  color: #c32e00;
+  font-weight: 500;
+}
+.address {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+.distance {
+  font-size: 28rpx;
+  color: #666;
+}
+.edit-btn {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 新增安全区域按钮 */
+.add-btn {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin: 0 32rpx 32rpx;
+  gap: 16rpx;
+}
+.add-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.add-text {
+  font-size: 32rpx;
+  color: #333;
+}
+
+/* 右下角背景图 */
+.stripes-bg {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 600rpx;
+  height: 400rpx;
+  z-index: -1;
+}

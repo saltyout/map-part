@@ -1,0 +1,43 @@
+<!-- 顶部导航栏 -->
+<view class="navbar">
+  <image src="/assets/back.png" class="back-btn" bindtap="goToLocation"></image>
+  <text class="title">安全区域</text>
+  <view class="menu-btns">
+    <image src="/assets/more.png" class="more-btn"></image>
+    <image src="/assets/setting.png" class="setting-btn"></image>
+  </view>
+</view>
+
+<!-- 安全区域列表 -->
+<view class="safe-list">
+  <!-- 安全区1卡片 -->
+  <view class="safe-card">
+    <view class="card-info">
+      <text class="region">浙江省 杭州市 西湖区 灵隐街道</text>
+      <text class="area-tag">安全区1</text>
+      <text class="address">浙江大学玉泉校区北门</text>
+      <text class="distance">6km</text>
+    </view>
+    <image src="/assets/edit.png" class="edit-btn" bindtap="goToEdit" data-id="1"></image>
+  </view>
+
+  <!-- 安全区2卡片 -->
+  <view class="safe-card">
+    <view class="card-info">
+      <text class="region">浙江省 杭州市 西湖区 三墩镇</text>
+      <text class="area-tag">安全区2</text>
+      <text class="address">浙江大学紫金港校区云峰学园</text>
+      <text class="distance">8km</text>
+    </view>
+    <image src="/assets/edit.png" class="edit-btn" bindtap="goToEdit" data-id="2"></image>
+  </view>
+</view>
+
+<!-- 新增安全区域按钮 -->
+<view class="add-btn" bindtap="goToAdd">
+  <image src="/assets/add.png" class="add-icon"></image>
+  <text class="add-text">新增安全区域</text>
+</view>
+
+<!-- 右下角背景图 -->
+<image src="/assets/stripes.png" class="stripes-bg"></image>

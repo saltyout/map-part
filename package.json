@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "leancloud-storage": "^4.15.2"
+  },
+  "devDependencies": {
+    "@types/wechat-miniprogram": "^3.4.8",
+    "miniprogram-api-typings": "^4.1.0"
+  }
+}

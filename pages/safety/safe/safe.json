@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "安全区域",
+  "usingComponents": {
+    "add-newarea": "/components/add_newarea/add_newarea"
+  }
+}
+    

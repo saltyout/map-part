@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- 地图区域（铺满全屏） -->
+  <map 
+    class="full-map"
+    longitude="{{startLng}}"
+    latitude="{{startLat}}"
+    scale="{{scale}}"
+    polyline="{{polyline}}"
+    show-location
+  >
+    <!-- 起点标记 -->
+    <marker 
+      id="start"
+      latitude="{{startLat}}"
+      longitude="{{startLng}}"
+      iconPath="/assets/pin2.png"
+      width="30"
+      height="30"
+    ></marker>
+    
+    <!-- 终点标记 -->
+    <marker 
+      id="end"
+      latitude="{{endLat}}"
+      longitude="{{endLng}}"
+      iconPath="/assets/pin.png"
+      width="30"
+      height="30"
+    ></marker>
+
+    <!-- 加载提示 -->
+    <view class="map-loading" wx:if="{{isLoading}}">
+      <view class="loading-spinner"></view>
+      <text>获取路线中...</text>
+    </view>
+  </map>
+
+  <!-- 路线信息浮层 -->
+  <view class="route-info">
+    <view class="info-item">
+      <text class="label">距离：</text>
+      <text class="value">{{distance}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">预计时间：</text>
+      <text class="value">{{duration}}</text>
+    </view>
+  </view>
+
+  <!-- 导航方式选择浮层 -->
+  <view class="nav-types">
+    <view 
+      class="type-item {{navType === 'driving' ? 'active' : ''}}"
+      bindtap="changeNavType"
+      data-type="driving"
+    >
+      <text>驾车</text>
+    </view>
+    <view 
+      class="type-item {{navType === 'walking' ? 'active' : ''}}"
+      bindtap="changeNavType"
+      data-type="walking"
+    >
+      <text>步行</text>
+    </view>
+    <!-- <view 
+      class="type-item {{navType === 'transit' ? 'active' : ''}}"
+      bindtap="changeNavType"
+      data-type="transit"
+    >
+      <text>公交</text>
+    </view> -->
+  </view>
+
+  <!-- 一键导航按钮浮层 -->
+  <button class="navigate-btn" bindtap="openMapNavigation">
+    开始导航
+  </button>
+
+  <!-- 自定义返回按钮 -->
+  <view class="custom-back" bindtap="goBack">←</view>
+</view>
+    

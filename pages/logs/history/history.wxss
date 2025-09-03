@@ -1,0 +1,149 @@
+page {
+  background-color: #f8f2ea;
+  height: 100%;
+}
+
+.container {
+  height: 100%;
+  position: relative;
+}
+
+/* 全屏地图 */
+.full-map {
+  width: 100%;
+  height: 100vh;
+}
+
+/* 加载提示 */
+.map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20rpx 36rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  color: #D9B98F;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  z-index: 10;
+}
+
+.loading-spinner {
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid rgba(217, 185, 143, 0.3);
+  border-top-color: #D9B98F;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 路线信息浮层 */
+.route-info {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  right: 20rpx;
+  padding: 20rpx;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 16rpx;
+  z-index: 9;
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 导航方式选择浮层 */
+.nav-types {
+  position: absolute;
+  bottom: 120rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 16rpx 0;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
+  z-index: 9;
+}
+
+.type-item {
+  text-align: center;
+  padding: 16rpx 30rpx;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+  border-radius: 24rpx;
+  background-color: rgba(217, 185, 143, 0.1);
+}
+
+.type-item.active {
+  color: #D9B98F;
+  font-weight: 500;
+  background-color: rgba(217, 185, 143, 0.3);
+}
+
+/* 导航按钮浮层 */
+.navigate-btn {
+  position: absolute;
+  bottom: 30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #D9B98F;
+  color: white;
+  font-size: 34rpx;
+  padding: 24rpx 60rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 16rpx rgba(217, 185, 143, 0.3);
+  border: none;
+  z-index: 9;
+}
+
+.navigate-btn:active {
+  background-color: #B5885A;
+  transform: translateX(-50%) translateY(2rpx);
+  box-shadow: 0 4rpx 8rpx rgba(217, 185, 143, 0.2);
+}
+
+/* 自定义返回按钮 */
+.custom-back {
+  position: absolute;
+  top: 30rpx;
+  left: 30rpx;
+  font-size: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+    

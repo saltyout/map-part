@@ -1,0 +1,34 @@
+<!-- 顶部导航栏 -->
+<view class="navbar">
+  <image src="/assets/back.png" class="back-btn" bindtap="goToLocation"></image>
+  <text class="title">安全区域</text>
+  <view class="menu-btns">
+    <image src="/assets/more.png" class="more-btn"></image>
+    <image src="/assets/setting.png" class="setting-btn"></image>
+  </view>
+</view>
+
+<view wx:if="{{show_addtab==false}}">
+  <!-- 安全区域列表 -->
+  <view wx:for="{{addressList}}" wx:key="id" class="safe-card">
+    <view class="card-info">
+      <text class="region">{{item.region}}</text>
+      <text class="area-tag">{{item.tag}}</text>
+      <text class="address">{{item.address}}</text>
+      <text class="distance">{{item.distance}}</text>
+    </view>
+    <image src="/assets/edit.png"
+          class="edit-btn"
+          bindtap="goToEdit"
+          data-id="{{item.id}}"></image>
+  </view>
+
+  <!-- 新增安全区域按钮 -->
+  <view class="add-btn" bindtap="goToAdd">
+    <image src="/assets/add.png" class="add-icon"></image>
+    <text class="add-text">新增安全区域</text>
+  </view>
+</view>
+<view wx:elif="{{show_addtab==true}}">
+  <add-newarea title="安全区信息登记" bind:submit="handleFormSubmit" bind:backwithoutsubmit="handleBackWithoutSubmit"></add-newarea>
+</view>

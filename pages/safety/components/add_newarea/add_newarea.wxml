@@ -1,0 +1,87 @@
+<view class="form-container">
+  <view class="form-title" wx:if="{{title}}">{{title}}</view>
+
+  <view class="form-item">
+    <text class="form-label">ID</text>
+    <input 
+      class="form-input" 
+      type="number" 
+      placeholder="请输入ID" 
+      value="{{formData.id}}"
+      bindinput="onFieldInput" 
+      data-field="id"
+    />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">区域</text>
+    <picker mode="region" bindchange="onRegionChange" value="{{regionArray}}">
+      <view class="form-input picker-input {{formData.region ? '' : 'placeholder'}}">
+        {{formData.region || '请选择省市区'}}
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">标签</text>
+    <input 
+      class="form-input" 
+      type="text" 
+      placeholder="请输入安全区标签" 
+      value="{{formData.tag}}"
+      bindinput="onFieldInput" 
+      data-field="tag"
+    />
+  </view>
+
+  <view class="form-item address-item">
+    <text class="form-label">详细地址</text>
+    <view class="address-container">
+      <input 
+        class="form-input" 
+        type="text" 
+        placeholder="请输入地址关键词（至少2个字）" 
+        value="{{formData.address}}"
+        bindinput="onFieldInput" 
+        data-field="address"
+      />
+      
+      <!-- 地址推荐列表 -->
+      <view class="suggestions-box" wx:if="{{showSuggestions}}">
+        <view class="suggestion-item" 
+              wx:for="{{suggestions}}" 
+              wx:key="id"
+              bindtap="selectSuggestion"
+              data-item="{{item}}">
+          <text class="suggestion-title">{{item.title}}</text>
+          <text class="suggestion-address">{{item.address}}</text>
+        </view>
+      </view>
+      
+      <!-- 加载中提示 -->
+      <view class="searching" wx:if="{{isSearching}}">
+        <text>搜索中...</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">距离</text>
+    <input 
+      class="form-input" 
+      type="text" 
+      placeholder="请输入距离（如5km或1000m）" 
+      value="{{formData.distance}}"
+      bindinput="onFieldInput" 
+      data-field="distance"
+    />
+  </view>
+
+  <view class="submit-area">
+    <button type="primary" bindtap="backwithoutsubmit">返回</button>
+    <button type="primary" bindtap="submitForm">提交</button>
+  </view>
+</view>
+    
+    
+    

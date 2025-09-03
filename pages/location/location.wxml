@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 顶部渐变棕色栏 -->
+  <view class="top-bar"></view>
+
+  <!-- 用户信息卡片 -->
+<view class="user-card">
+  <image class="avatar" src="/assets/avatar.png" />
+  <view class="user-info">
+    <text class="name">张三</text>
+    <text class="id">18688888888</text>
+    <!-- 显示与绑定用户的距离 -->
+    <text class="distance">距离：{{distance}}</text>
+    <!-- 安全状态显示 -->
+    <view class="status-container">
+      <text class="status-text">{{statusText}}</text>
+      <view class="status-indicator" style="background-color: {{statusColor}};"></view>
+    </view>
+  </view>
+  <view class="status-wrap">
+    <button class="status-btn" style="background-color: {{statusColor}};">
+      {{statusText}}
+    </button>
+    <view class="refresh" bindtap="refreshLocation">
+      <text class="refresh-icon">↻</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 地图部分 -->
+  <map class="map" 
+    longitude="{{longitude}}" 
+    latitude="{{latitude}}" 
+    scale="14" 
+    circles="{{circles}}" 
+    markers="{{markers}}"
+    show-location
+    bindcircletap="onCircleTap"
+    bindmarkertap="onMarkerTap"
+  >
+    <view class="map-loading" wx:if="{{isLoading}}">
+      <view class="loading-spinner"></view>
+      <text>定位加载中...</text>
+    </view>
+  </map>
+
+  <!-- 底部功能按钮 -->
+  <view class="buttons">
+    <button class="func-btn return-btn" bindtap="returnToSafe">
+      <image src="/assets/setting.png" class="btn-icon" />
+      设置安全区域
+    </button>
+    <button class="func-btn history-btn" bindtap="viewHistory">
+      <image src="/assets/history.png" class="btn-icon" />
+      一键定位追踪
+    </button>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="tabbar">
+    <view class="tab-item {{currentTab === 'home' ? 'active' : ''}}" bindtap="goToHome">
+      <image 
+        src="/assets/home.png" 
+        class="tab-icon"
+        tint-color="{{currentTab === 'home' ? '#D9B98F' : '#666'}}"
+      />
+      <text class="{{currentTab === 'home' ? 'active-text' : ''}}">首页</text>
+    </view>
+    <view class="tab-item {{currentTab === 'fav' ? 'active' : ''}}" bindtap="goToFav">
+      <image 
+        src="/assets/heart.png" 
+        class="tab-icon"
+        tint-color="{{currentTab === 'fav' ? '#D9B98F' : '#666'}}"
+      />
+      <text class="{{currentTab === 'fav' ? 'active-text' : ''}}">关注</text>
+    </view>
+    <view class="tab-item active" bindtap="goToLocation">
+      <image 
+        src="/assets/location.png" 
+        class="tab-icon"
+        tint-color="#D9B98F"
+      />
+      <text class="active-text">定位</text>
+    </view>
+    <view class="tab-item {{currentTab === 'user' ? 'active' : ''}}" bindtap="goToUser">
+      <image 
+        src="/assets/user.png" 
+        class="tab-icon"
+        tint-color="{{currentTab === 'user' ? '#D9B98F' : '#666'}}"
+      />
+      <text class="{{currentTab === 'user' ? 'active-text' : ''}}">我的</text>
+    </view>
+  </view>
+</view>
+
